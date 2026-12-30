@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una carta para ti mi Quesito 🧀❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            font-family: Georgia, serif;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .carta {
+            position: relative;
+            background: #fff9fa;
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px #8b17464d;
+            text-align: center;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #c9184a;
+            font-size: 38px;
+        }
+
+        p {
+            color: #555;
+            font-size: 19px;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .corazon-principal {
+            font-size: 65px;
+            animation: latido 1.2s infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        button {
+            background: #e63963;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #b51742;
+            transform: scale(1.05);
+        }
+
+        #mensaje {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #ffe5ec;
+            border-radius: 15px;
+            color: #b51742;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .firma {
+            margin-top: 30px;
+            font-style: italic;
+            color: #c9184a;
+        }
+
+        .corazon-flotante {
+            position: fixed;
+            bottom: -30px;
+            pointer-events: none;
+            animation: flotar linear forwards;
+        }
+
+        @keyframes flotar {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="carta">
+        <div class="corazon-principal">❤️</div>
+
+        <h1>Para el amor de mi vida</h1>
+
+        <p>Mi amor,</p>
+
+        <p>
+            Desde que llegaste a mi vida, descubrí que los momentos
+            más sencillos pueden convertirse en los más especiales.
+            Tu sonrisa ilumina mis días y tu compañía hace que todo
+            tenga un significado diferente.
+        </p>
+
+        <p>
+            Gracias por cada abrazo, cada conversación, cada risa
+            y cada instante que compartimos. No necesito que todo
+            sea perfecto, solo quiero seguir construyendo recuerdos
+            contigo y disfrutando de lo que tenemos.
+        </p>
+
+        <p>
+            Quiero que nunca olvides lo importante que eres para mí.
+            Eres esa persona en la que pienso al despertar y que
+            muchas veces acompaña mis pensamientos antes de dormir.
+        </p>
+
+        <p>
+            Hoy, mañana y siempre, quiero seguir eligiéndote.
+            Porque entre tantas personas, mi corazón encontró en ti
+            un lugar especial.
+        </p>
+
+        <p class="firma">
+            Con todo mi amor,<br>
+            Jerry 🐭 ❤️
+        </p>
+
+        <button onclick="mostrarMensaje()">
+            Haz clic aquí, mi amor 💌
+        </button>
+
+        <div id="mensaje">
+            Te amo más de lo que las palabras pueden expresar. ❤️
+        </div>
+    </div>
+
+    <script>
+        function mostrarMensaje() {
+            document.getElementById("mensaje").style.display = "block";
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(crearCorazon, i * 100);
+            }
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+
+            corazon.className = "corazon-flotante";
+            corazon.innerHTML = ["❤️", "💖", "💕", "💗"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.fontSize =
+                (Math.random() * 25 + 15) + "px";
+            corazon.style.animationDuration =
+                (Math.random() * 3 + 3) + "s";
+
+            document.body.appendChild(corazon);
+
+            setTimeout(() => corazon.remove(), 6000);
+        }
+
+        setInterval(crearCorazon, 800);
+    </script>
+
+</body>
+</html>
